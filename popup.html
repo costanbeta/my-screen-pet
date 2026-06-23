@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg-1: #16161f;
+      --bg-2: #0e0e15;
+      --card: #1d1d2b;
+      --card-hover: #26263a;
+      --accent: #4caf7d;
+      --accent-2: #38c08a;
+      --text: #f1f1f5;
+      --muted: #8a8a9c;
+      --ring: rgba(76, 175, 125, 0.55);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      background: radial-gradient(120% 100% at 50% 0%, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      padding: 16px 16px 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand .logo {
+      width: 34px; height: 34px; border-radius: 10px; flex: none;
+      display: grid; place-items: center; font-size: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 12px rgba(76, 175, 125, 0.35);
+    }
+    h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.2px; line-height: 1.2; }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* ── On/off toggle ─────────────────────── */
+    .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: #34344a;
+      border-radius: 24px; cursor: pointer; transition: background 0.25s;
+    }
+    .slider::before {
+      content: ""; position: absolute; width: 18px; height: 18px;
+      left: 3px; top: 3px; background: #fff; border-radius: 50%;
+      transition: transform 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    /* ── Section label ─────────────────────── */
+    .section-label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--muted); margin-bottom: 9px; font-weight: 600;
+    }
+
+    /* dim controls when off */
+    body.off .pet-grid, body.off .btn { opacity: 0.35; pointer-events: none; filter: grayscale(0.3); }
+    .pet-grid, .btn { transition: opacity 0.2s, filter 0.2s; }
+
+    /* ── Pet grid ──────────────────────────── */
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+      max-height: 282px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .pet-grid::-webkit-scrollbar { width: 6px; }
+    .pet-grid::-webkit-scrollbar-thumb { background: #2e2e44; border-radius: 6px; }
+    .pet-grid::-webkit-scrollbar-track { background: transparent; }
+
+    .pet-card {
+      position: relative;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      background: var(--card);
+      padding: 10px 6px 8px;
+      cursor: pointer;
+      text-align: center;
+      min-width: 0;
+      transition: transform 0.15s ease, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .pet-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    }
+    .pet-card .thumb {
+      width: 100%; height: 50px; border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      display: grid; place-items: center; margin-bottom: 6px;
+    }
+    .pet-card img { max-width: 80%; max-height: 42px; object-fit: contain; display: block; }
+    .pet-card span {
+      font-size: 11px; color: var(--muted); font-weight: 500;
+      display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pet-card.active {
+      border-color: var(--accent);
+      background: #18271f;
+      box-shadow: 0 0 0 3px var(--ring), 0 6px 16px rgba(0,0,0,0.3);
+    }
+    .pet-card.active .thumb { background: rgba(76,175,125,0.14); }
+    .pet-card.active span { color: var(--accent); font-weight: 700; }
+    .pet-card.active::after {
+      content: "✓";
+      position: absolute; top: 6px; right: 6px;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 10px; font-weight: 700;
+      display: grid; place-items: center;
+      box-shadow: 0 2px 6px rgba(76,175,125,0.5);
+    }
+
+    /* ── Action button ─────────────────────── */
+    .btn {
+      width: 100%; padding: 11px; border: none; border-radius: 11px;
+      cursor: pointer; font-size: 13px; font-weight: 700; letter-spacing: 0.2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 6px 16px rgba(76,175,125,0.32);
+      transition: transform 0.12s ease, box-shadow 0.15s, filter 0.15s;
+    }
+    .btn:hover { filter: brightness(1.06); box-shadow: 0 8px 22px rgba(76,175,125,0.45); }
+    .btn:active { transform: translateY(1px); }
+
+    /* ── Tips ──────────────────────────────── */
+    .tips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .tip {
+      font-size: 10px; color: var(--muted);
+      background: rgba(255,255,255,0.05); border-radius: 20px;
+      padding: 4px 10px; white-space: nowrap;
+    }
+
+    /* ── Donate ────────────────────────────── */
+    .donate {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 14px; padding: 9px; border-radius: 10px;
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      color: #ffb4c4; background: rgba(255, 64, 110, 0.12);
+      border: 1px solid rgba(255, 64, 110, 0.3);
+      transition: background 0.15s, transform 0.12s;
+    }
+    .donate:hover { background: rgba(255, 64, 110, 0.22); }
+    .donate:active { transform: translateY(1px); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">🐾</div>
+      <div>
+        <h2>My Screen Pet</h2>
+        <div class="sub">Choose your companion</div>
+      </div>
+    </div>
+    <label class="switch" title="Turn pet on/off">
+      <input type="checkbox" id="enableToggle" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="section-label">Pets</div>
+  <div class="pet-grid">
+    <div class="pet-card" id="card-0">
+      <div class="thumb"><img src="cat.svg" alt="Cat"></div>
+      <span>🐱 Cat</span>
+    </div>
+    <div class="pet-card" id="card-1">
+      <div class="thumb"><img src="girgit.svg" alt="Chameleon"></div>
+      <span>🦎 Chameleon</span>
+    </div>
+    <div class="pet-card" id="card-2">
+      <div class="thumb"><img src="crab.svg" alt="Crab"></div>
+      <span>🦀 Crab</span>
+    </div>
+    <div class="pet-card" id="card-3">
+      <div class="thumb"><img src="cat2.svg" alt="Cat 2"></div>
+      <span>🐱 Cat 2</span>
+    </div>
+    <div class="pet-card" id="card-4">
+      <div class="thumb"><img src="pigeon-run.svg" alt="Pigeon Run"></div>
+      <span>🐦 Pigeon Run</span>
+    </div>
+    <div class="pet-card" id="card-5">
+      <div class="thumb"><img src="tiger.svg" alt="Tiger"></div>
+      <span>🐯 Tiger</span>
+    </div>
+    <div class="pet-card" id="card-6">
+      <div class="thumb"><img src="giraffe.svg" alt="Giraffe"></div>
+      <span>🦒 Giraffe</span>
+    </div>
+    <div class="pet-card" id="card-7">
+      <div class="thumb"><img src="bee.svg" alt="Bee"></div>
+      <span>🐝 Bee</span>
+    </div>
+    <div class="pet-card" id="card-8">
+      <div class="thumb"><img src="pigeon.svg" alt="Pigeon"></div>
+      <span>🕊️ Pigeon</span>
+    </div>
+    <div class="pet-card" id="card-9">
+      <div class="thumb"><img src="dino.svg" alt="Dino"></div>
+      <span>🦖 Dino</span>
+    </div>
+    <div class="pet-card" id="card-10">
+      <div class="thumb"><img src="dog.svg" alt="Dog"></div>
+      <span>🐶 Dog</span>
+    </div>
+    <div class="pet-card" id="card-11">
+      <div class="thumb"><img src="goldfish.svg" alt="Goldfish"></div>
+      <span>🐠 Goldfish</span>
+    </div>
+    <div class="pet-card" id="card-12">
+      <div class="thumb"><img src="jellyfish.svg" alt="Jellyfish"></div>
+      <span>🪼 Jellyfish</span>
+    </div>
+    <div class="pet-card" id="card-13">
+      <div class="thumb"><img src="butterfly.svg" alt="Butterfly"></div>
+      <span>🦋 Butterfly</span>
+    </div>
+    <div class="pet-card" id="card-14">
+      <div class="thumb"><img src="crab2.svg" alt="Crab 2"></div>
+      <span>🦀 Crab 2</span>
+    </div>
+    <div class="pet-card" id="card-15">
+      <div class="thumb"><img src="lobster.svg" alt="Lobster"></div>
+      <span>🦞 Lobster</span>
+    </div>
+  </div>
+
+  <button class="btn" id="showBtn">🐾 Show Pet</button>
+
+  <div class="tips">
+    <span class="tip">♥ Single-click</span>
+    <span class="tip">🔊 Double-click to shoo</span>
+    <span class="tip">Drag to move</span>
+  </div>
+
+  <a class="donate" href="https://rzp.io/rzp/fmf5Wc4" target="_blank" rel="noopener noreferrer">
+    ❤️ Support / Donate
+  </a>
+
+  <script src="popup.js"></script>
+</body>
+</html>
