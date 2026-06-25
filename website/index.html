@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Screen Pet 🐾 Animated Companions on Your Screen</title>
+  <meta name="description" content="Meet My Screen Pet — Adorable, smoothly animated pets that live on your web pages. Choose from 16 pets, drag them anywhere, play sounds, and click for hearts.">
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo-link">
+        <div class="nav-logo">🐾</div>
+        <span class="nav-brand">My Screen Pet</span>
+      </a>
+      <div class="nav-links">
+        <a href="#playground">Live Demo</a>
+        <a href="#pets">Meet the Pets</a>
+        <a href="#features">Features</a>
+        <a href="#install">How to Install</a>
+      </div>
+      <a href="#install" class="nav-btn">Get Extension</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge">Version 1.0.0 is Live</div>
+        <h1>Your Adorable <span class="gradient-text">Screen Companions</span></h1>
+        <p class="hero-lead">
+          Bring your browser to life! My Screen Pet drops a cute, smoothly animated companion into the corner of every site you visit — a friendly face to keep you company while you browse, read, or work.
+        </p>
+        <div class="hero-actions">
+          <a href="#playground" class="btn btn-primary">Try Live Demo</a>
+          <a href="#install" class="btn btn-secondary">Installation Guide</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-val">16</span>
+            <span class="stat-lbl">Animated Pets</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">100%</span>
+            <span class="stat-lbl">Private & Local</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">0</span>
+            <span class="stat-lbl">Data Collected</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="browser-mockup">
+          <div class="browser-header">
+            <div class="browser-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="browser-address">myscreenpet.com/welcome</div>
+          </div>
+          <div class="browser-body">
+            <div class="mockup-content">
+              <h3>Hello there! 👋</h3>
+              <p>This is a preview of how pets roam around the screen while you read websites.</p>
+              <div class="mockup-lines">
+                <span class="m-line"></span>
+                <span class="m-line"></span>
+                <span class="m-line"></span>
+              </div>
+            </div>
+            <!-- Interactive pet will wander here in the mockup or float on page -->
+            <div class="mockup-pet-zone" id="mockupPetZone">
+              <!-- Visual placeholder pet that moves -->
+              <div class="mockup-companion" id="mockupPet">
+                <img src="assets/cat.svg" alt="Preview Pet">
+                <div class="mockup-bubble">Meow! Double-click me!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Playground Section -->
+  <section id="playground" class="playground-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Interactive <span class="gradient-text">Playground</span></h2>
+        <p>No installation required! Experience the actual extension controls and play with the pets directly on this landing page.</p>
+      </div>
+
+      <div class="playground-grid">
+        <!-- Interactive Controller: Simulating the Extension Popup -->
+        <div class="popup-simulator">
+          <div class="popup-header">
+            <div class="popup-brand">
+              <div class="popup-logo">🐾</div>
+              <div>
+                <h3>My Screen Pet</h3>
+                <div class="popup-sub">Choose your companion</div>
+              </div>
+            </div>
+            <label class="switch-toggle" title="Turn pet on/off">
+              <input type="checkbox" id="enableToggle" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="popup-section-label">Pets (Select One)</div>
+          <div class="popup-pet-grid" id="popupPetGrid">
+            <!-- Dynamically populated cards via JS -->
+          </div>
+
+          <button class="popup-btn" id="showBtn">🐾 Show Pet on Website</button>
+
+          <div class="popup-tips">
+            <span class="popup-tip">♥ Click for hearts</span>
+            <span class="popup-tip">🔊 Double-click to shoo</span>
+            <span class="popup-tip">Drag pet anywhere</span>
+          </div>
+
+          <a class="popup-donate" href="https://rzp.io/rzp/fmf5Wc4" target="_blank" rel="noopener noreferrer">
+            ❤️ Support / Donate
+          </a>
+        </div>
+
+        <!-- Simulator Instructions -->
+        <div class="simulator-info">
+          <h3>How the Demo Works</h3>
+          <ul class="info-list">
+            <li>
+              <div class="info-icon">👆</div>
+              <div>
+                <strong>Select and Spawn</strong>
+                <p>Pick any companion in the simulator popup and click <strong>Show Pet</strong>. Your pet will drop into the bottom-right corner of this website.</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">🎯</div>
+              <div>
+                <strong>Drag and Move</strong>
+                <p>Grab the pet with your mouse cursor (or finger on touch screens) and drag it to any corner of the browser window. It will snap and stay there.</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">💖</div>
+              <div>
+                <strong>Single Click to Interact</strong>
+                <p>Click your pet once to send it some love! Floating hearts will ascend and fade away.</p>
+              </div>
+            </li>
+            <li>
+              <div class="info-icon">🔊</div>
+              <div>
+                <strong>Double-Click to Shoo & Listen</strong>
+                <p>Double-click the pet to trigger its unique synthesized sound (cat meows, dog barks, tiger roars, bee hums) and send it spinning off-screen in a fun "shoo" animation. Tap <strong>Show Pet</strong> again to bring it back!</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meet the Pets Gallery Section -->
+  <section id="pets" class="pets-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Meet the <span class="gradient-text">16 Companions</span></h2>
+        <p>Every pet is rendered as a clean, crisp animated SVG that stays razor-sharp at any zoom level.</p>
+      </div>
+
+      <div class="pets-gallery" id="petsGallery">
+        <!-- Will be populated dynamically via JS for cleanliness -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Detail Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2>Rich Features, <span class="gradient-text">Lightweight Core</span></h2>
+        <p>Built with absolute performance and privacy in mind. Here's why you'll love it.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon">⚡</div>
+          <h3>Ultra-Lightweight</h3>
+          <p>The entire pet graphics system uses clean, inline animated vector SVGs. Zero heavy images or canvas loops that drain your battery.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🧠</div>
+          <h3>Remembers Preferences</h3>
+          <p>Draggable corners are remembered page-wide. Put your pet on the top left, and it will stay on the top left across tabs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🔊</div>
+          <h3>Synthesized Audio</h3>
+          <p>No massive sound files to download. All sound effects are generated mathematically in real time using the browser's Web Audio API oscillators.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🔒</div>
+          <h3>No Data Collected</h3>
+          <p>Your preferences are saved locally inside your browser storage. We do not track, send, or collect anything you do. 100% secure.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">⏸️</div>
+          <h3>One-Tap Master Switch</h3>
+          <p>Need to focus on a serious spreadsheet? Use the master on/off switch in the popup to temporarily hide your pet across all active tabs instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🎨</div>
+          <h3>Flicker-Free Loops</h3>
+          <p>Optimized image loading pipelines ensure animations loop cleanly without stuttering or showing blank white frames.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Install Section -->
+  <section id="install" class="install-section">
+    <div class="container">
+      <div class="install-box">
+        <div class="install-content text-center">
+          <h2>Get <span class="gradient-text">My Screen Pet</span> Today</h2>
+          <p class="lead">Add your animated companion to Google Chrome in just one click.</p>
+          
+          <div class="install-action-wrapper">
+            <a href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer" class="store-button" id="chromeStoreLink">
+              <span class="store-icon">🐾</span>
+              <span class="store-text">
+                <span class="store-sub">Available in the</span>
+                <span class="store-main">Chrome Web Store</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="install-steps-simple">
+            <div class="simple-step">
+              <span class="step-bullet">1</span>
+              <h4>Add to Chrome</h4>
+              <p>Click the button above and select "Add to Chrome" to install the extension.</p>
+            </div>
+            <div class="simple-step">
+              <span class="step-bullet">2</span>
+              <h4>Pin the Extension</h4>
+              <p>Click the puzzle icon in your browser toolbar and pin 🐾 My Screen Pet.</p>
+            </div>
+            <div class="simple-step">
+              <span class="step-bullet">3</span>
+              <h4>Choose Your Companion</h4>
+              <p>Click the 🐾 icon to open the popup, select your favorite pet, and hit "Show Pet"!</p>
+            </div>
+          </div>
+          
+          <div class="install-alert">
+            <strong>💡 Pro Tip:</strong> Your pet's screen position and enable settings will automatically stay in sync across all tabs you browse!
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Safety -->
+  <section class="privacy-section">
+    <div class="container text-center">
+      <h3>🛡️ Security & Privacy First</h3>
+      <p class="privacy-text text-muted">
+        My Screen Pet runs entirely inside the isolated context of your local browser. It only interacts with the Chrome local storage to save your pet selection and position. There are no tracking scripts, analytics databases, or remote servers. Read our full <a href="../PRIVACY.md" target="_blank">Privacy Policy</a> for more information.
+      </p>
+    </div>
+  </section>
+
+  <!-- Donate Section -->
+  <section id="donate" class="donate-section">
+    <div class="container text-center">
+      <div class="donate-box">
+        <div class="donate-glow"></div>
+        <span class="donate-badge">Show Some Love</span>
+        <h2>Keep the <span class="rose-gradient-text">Pets Well Fed</span> 🍕</h2>
+        <p class="donate-lead text-muted">
+          My Screen Pet is open source, local-first, and 100% free of ads and tracking. If these little companions bring a smile to your face while you browse, read, or work, consider supporting the creator!
+        </p>
+        <a href="https://rzp.io/rzp/fmf5Wc4" target="_blank" rel="noopener noreferrer" class="btn btn-donate">
+          ❤️ Support & Donate
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <div class="footer-logo">🐾 My Screen Pet</div>
+        <p class="text-muted">Making web browsing a little more cheerful, one step at a time.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#playground">Simulator</a>
+        <a href="#pets">Gallery</a>
+        <a href="../PRIVACY.md" target="_blank">Privacy</a>
+        <a href="https://rzp.io/rzp/fmf5Wc4" target="_blank" rel="noopener noreferrer">Support Creator</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container text-center">
+        <p class="text-muted">&copy; 2026 My Screen Pet. Open source and local first. Created with ❤️ for animal lovers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script code -->
+  <script src="index.js"></script>
+</body>
+</html>
